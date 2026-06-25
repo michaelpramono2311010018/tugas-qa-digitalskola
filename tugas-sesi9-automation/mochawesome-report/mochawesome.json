@@ -1,0 +1,157 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-06-25T12:12:15.204Z",
+    "end": "2026-06-25T12:12:17.117Z",
+    "duration": 1913,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "9521ca38-9498-423c-9e50-652325a2df4c",
+      "title": "",
+      "fullFile": "D:\\Tugas_Git_QA\\tugas-qa-digitalskola\\tugas-sesi9-automation\\test\\saucedemo.test.js",
+      "file": "\\test\\saucedemo.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d07863e3-5850-4d55-94ae-5c7eaa34be7b",
+          "title": "Tugas Sesi 9: Web UI Automation SauceDemo",
+          "fullFile": "D:\\Tugas_Git_QA\\tugas-qa-digitalskola\\tugas-sesi9-automation\\test\\saucedemo.test.js",
+          "file": "\\test\\saucedemo.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Tugas Sesi 9: Web UI Automation SauceDemo\"",
+              "fullTitle": "Tugas Sesi 9: Web UI Automation SauceDemo \"before all\" hook in \"Tugas Sesi 9: Web UI Automation SauceDemo\"",
+              "timedOut": false,
+              "duration": 917,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser('chrome').build();",
+              "err": {},
+              "uuid": "5200692d-727b-4478-b5e9-a803a51a2647",
+              "parentUUID": "d07863e3-5850-4d55-94ae-5c7eaa34be7b",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Tugas Sesi 9: Web UI Automation SauceDemo\"",
+              "fullTitle": "Tugas Sesi 9: Web UI Automation SauceDemo \"after all\" hook in \"Tugas Sesi 9: Web UI Automation SauceDemo\"",
+              "timedOut": false,
+              "duration": 59,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "fa7a6b37-5a15-4136-b974-ede24f5b4feb",
+              "parentUUID": "d07863e3-5850-4d55-94ae-5c7eaa34be7b",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "TC-01: Sukses Login ke SauceDemo",
+              "fullTitle": "Tugas Sesi 9: Web UI Automation SauceDemo TC-01: Sukses Login ke SauceDemo",
+              "timedOut": false,
+              "duration": 790,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 1. Membuka halaman login\nawait driver.get('https://www.saucedemo.com/');\n// 2. Mencari elemen username, password, dan tombol login berdasarkan ID\nlet inputUsername = await driver.findElement(By.id('user-name'));\nlet inputPassword = await driver.findElement(By.id('password'));\nlet buttonLogin = await driver.findElement(By.id('login-button'));\n// 3. Action\nawait inputUsername.sendKeys('standard_user');\nawait inputPassword.sendKeys('secret_sauce');\nawait buttonLogin.click();\n// 4. Assertion\nlet titleDashboard = await driver.findElement(By.className('title')).getText();\nassert.strictEqual(titleDashboard, 'Products');",
+              "err": {},
+              "uuid": "bc5125f9-7e00-4637-9004-514b2c38ef91",
+              "parentUUID": "d07863e3-5850-4d55-94ae-5c7eaa34be7b",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-02: Mengurutkan Produk dari A-Z",
+              "fullTitle": "Tugas Sesi 9: Web UI Automation SauceDemo TC-02: Mengurutkan Produk dari A-Z",
+              "timedOut": false,
+              "duration": 139,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 1. Mencari elemen dropdown filter\n        let dropdownSort = await driver.findElement(By.className('product_sort_container'));\n        await dropdownSort.click();\n        // 2. Pilih opsi \"Name (A to Z)\" yang memiliki value atribut \"az\"\n        let optionAZ = await driver.findElement(By.css('option[value=\"az\"]'));\n        await optionAZ.click();\n        // 3. Assertion\n        let firstItemName = await driver.findElement(By.className('inventory_item_name')).getText();\n        assert.strictEqual(firstItemName, 'Sauce Labs Backpack');",
+              "err": {},
+              "uuid": "44a81629-9aa3-4fd4-9d53-91744bf2bf07",
+              "parentUUID": "d07863e3-5850-4d55-94ae-5c7eaa34be7b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "bc5125f9-7e00-4637-9004-514b2c38ef91",
+            "44a81629-9aa3-4fd4-9d53-91744bf2bf07"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 929,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+"name": "tugas-sesi9-automation",
+"version": "1.0.0",
+"description": "Web UI Automation Fundamental Sesi 9",
+"main": "index.js",
+"scripts": {
+"test": "mocha test --recursive --timeout 60000 --reporter mochawesome"
+},
+"dependencies": {
+"selenium-webdriver": "^4.17.0"
+},
+"devDependencies": {
+"mocha": "^10.4.0",
+"mochawesome": "^7.1.3"
+}
+}
